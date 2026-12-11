@@ -1,0 +1,6 @@
+# 不公開：其他公司作品照片的測試頁、NAS 同步設定、Claude 設定、自動產生的案例照片
+_test-100.html
+sync-nas.ps1
+.claude/
+images/works/
+*.log

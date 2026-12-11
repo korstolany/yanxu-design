@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>作品案例｜硯序設計</title>
+  <meta name="description" content="硯序設計作品案例：住宅、老屋翻新與商業空間室內設計。">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="work-page">
+  <a class="skip-link" href="#main">跳至主要內容</a>
+
+  <header class="nav-wrap">
+    <nav class="nav nav-simple" aria-label="主選單">
+      <a href="index.html" class="brand" aria-label="硯序設計 首頁">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="4" width="24" height="24" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 22V10h12" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        <span class="title-3">硯序設計</span>
+      </a>
+      <a href="index.html#works" class="title-4 back-link">
+        <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M224 128a8 8 0 01-8 8H59.31l58.35 58.34a8 8 0 01-11.32 11.32l-72-72a8 8 0 010-11.32l72-72a8 8 0 0111.32 11.32L59.31 120H216a8 8 0 018 8z" fill="currentColor"/></svg>
+        所有作品
+      </a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="case-head">
+      <div class="container">
+        <p class="eyebrow caption-3" id="case-type">Works</p>
+        <h1 class="heading-2" id="case-title">作品載入中</h1>
+        <p class="title-2 muted" id="case-subtitle" hidden></p>
+        <dl class="case-meta" id="case-meta"></dl>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="case-gallery" id="case-gallery">
+        <div class="skeleton skeleton-wide"></div>
+        <div class="skeleton"></div>
+        <div class="skeleton"></div>
+      </div>
+      <div class="case-desc" id="case-desc" hidden></div>
+    </section>
+
+    <nav class="container case-nav" id="case-nav" aria-label="其他作品"></nav>
+
+    <section class="final-cta">
+      <div class="container final-inner">
+        <h2 class="heading-3">想讓你的空間也這樣被好好規劃？</h2>
+        <p class="body-3">丈量與初次諮詢不收費，先看見可能性再做決定。</p>
+        <a href="index.html#contact" class="btn btn-light button-md">預約免費到府丈量</a>
+      </div>
+    </section>
+  </main>
+
+  <div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-label="照片檢視">
+    <div class="viewer-track" id="viewer-track"></div>
+    <p class="viewer-count caption-4" id="viewer-count"></p>
+    <button class="viewer-btn viewer-close" id="viewer-close" aria-label="關閉">
+      <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M205.66 194.34a8 8 0 01-11.32 11.32L128 139.31l-66.34 66.35a8 8 0 01-11.32-11.32L116.69 128 50.34 61.66a8 8 0 0111.32-11.32L128 116.69l66.34-66.35a8 8 0 0111.32 11.32L139.31 128z" fill="currentColor"/></svg>
+    </button>
+    <button class="viewer-btn viewer-prev" id="viewer-prev" aria-label="上一張">
+      <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M165.66 202.34a8 8 0 01-11.32 11.32l-80-80a8 8 0 010-11.32l80-80a8 8 0 0111.32 11.32L91.31 128z" fill="currentColor"/></svg>
+    </button>
+    <button class="viewer-btn viewer-next" id="viewer-next" aria-label="下一張">
+      <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M181.66 133.66l-80 80a8 8 0 01-11.32-11.32L164.69 128 90.34 53.66a8 8 0 0111.32-11.32l80 80a8 8 0 010 11.32z" fill="currentColor"/></svg>
+    </button>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p class="title-3">硯序設計</p>
+      <ul class="footer-links caption-2">
+        <li><a href="privacy.html">隱私權政策</a></li>
+        <li><a href="terms.html">服務條款</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="works.js"></script>
+  <script>
+  {
+    const data = Array.isArray(window.WORKS) ? window.WORKS : [];
+    const $ = id => document.getElementById(id);
+    const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+    let photos = [];
+
+    const render = () => {
+      const id = location.hash.slice(1);
+      const i = data.findIndex(w => w.id === id);
+      const w = data[i];
+      const gallery = $('case-gallery');
+      if (!w) {
+        $('case-title').textContent = '找不到這個案例';
+        $('case-type').textContent = 'Works';
+        gallery.textContent = '';
+        const p = el('p', 'body-3 muted', '這個案例可能已經下架，或連結有誤。');
+        const a = el('a', 'btn btn-primary button-md', '看所有作品'); a.href = 'index.html#works';
+        const box = el('div', 'empty-state'); box.append(p, a);
+        gallery.appendChild(box);
+        $('case-meta').textContent = ''; $('case-desc').hidden = true; $('case-nav').textContent = '';
+        return;
+      }
+      document.title = w.name + '｜硯序設計';
+      $('case-type').textContent = w.type || 'Works';
+      $('case-title').textContent = w.name;
+      $('case-subtitle').textContent = w.subtitle || '';
+      $('case-subtitle').hidden = !w.subtitle;
+
+      const meta = $('case-meta'); meta.textContent = '';
+      [['類型', w.type], ['地區', w.region], ['坪數', w.size ? w.size + ' 坪' : ''], ['風格', w.style], ['完工', w.year]]
+        .filter(r => r[1]).forEach(([k, v]) => { const d = el('div'); d.append(el('dt', 'caption-5 muted', k), el('dd', 'title-3', v)); meta.appendChild(d); });
+
+      photos = w.photos || [];
+      gallery.textContent = '';
+      photos.forEach((src, n) => {
+        const b = el('button', 'case-photo' + (n === 0 ? ' is-wide' : ''));
+        b.setAttribute('aria-label', '放大第 ' + (n + 1) + ' 張照片');
+        const img = el('img'); img.src = src; img.alt = w.name + ' 空間照片 ' + (n + 1); img.loading = n < 2 ? 'eager' : 'lazy';
+        b.appendChild(img);
+        b.addEventListener('click', () => openViewer(n));
+        gallery.appendChild(b);
+      });
+
+      const desc = $('case-desc'); desc.textContent = '';
+      if (w.desc) { w.desc.split(/\n+/).forEach(t => t.trim() && desc.appendChild(el('p', 'body-3', t.trim()))); }
+      desc.hidden = !w.desc;
+
+      const nav = $('case-nav'); nav.textContent = '';
+      const prev = data[(i - 1 + data.length) % data.length], next = data[(i + 1) % data.length];
+      if (data.length > 1) {
+        const links = data.length === 2 ? [[next, '下一個案例', 'next']] : [[prev, '上一個案例', 'prev'], [next, '下一個案例', 'next']];
+        links.forEach(([c, label, cls]) => {
+          const a = el('a', 'case-nav-link ' + cls); a.href = '#' + c.id;
+          a.append(el('span', 'caption-4 muted', label), el('span', 'title-2', c.name));
+          nav.appendChild(a);
+        });
+      }
+      window.scrollTo(0, 0);
+    };
+
+    // 全螢幕看照片（左右滑動）
+    const viewer = $('viewer'), track = $('viewer-track');
+    let lastFocus = null;
+    const current = () => Math.round(track.scrollLeft / track.clientWidth);
+    const updateCount = () => { $('viewer-count').textContent = (current() + 1) + ' / ' + photos.length; };
+    const go = n => { n = Math.max(0, Math.min(photos.length - 1, n)); track.children[n]?.scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' }); };
+    const openViewer = n => {
+      lastFocus = document.activeElement;
+      track.textContent = '';
+      photos.forEach((src, k) => { const s = el('div', 'viewer-slide'); const img = el('img'); img.src = src; img.alt = '照片 ' + (k + 1); s.appendChild(img); track.appendChild(s); });
+      viewer.hidden = false;
+      document.body.style.overflow = 'hidden';
+      requestAnimationFrame(() => { track.scrollLeft = n * track.clientWidth; updateCount(); $('viewer-close').focus(); });
+    };
+    const closeViewer = () => { viewer.hidden = true; document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); };
+    track.addEventListener('scroll', () => requestAnimationFrame(updateCount), { passive: true });
+    $('viewer-close').addEventListener('click', closeViewer);
+    $('viewer-prev').addEventListener('click', () => go(current() - 1));
+    $('viewer-next').addEventListener('click', () => go(current() + 1));
+    document.addEventListener('keydown', e => {
+      if (viewer.hidden) return;
+      if (e.key === 'Escape') closeViewer();
+      if (e.key === 'ArrowLeft') go(current() - 1);
+      if (e.key === 'ArrowRight') go(current() + 1);
+    });
+
+    window.addEventListener('hashchange', render);
+    render();
+  }
+  </script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="l" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+<rect width="800" height="1000" fill="#C9D0CF"/>
+<rect y="620" width="800" height="380" fill="#A2A09A"/>
+<line x1="0" y1="620" x2="-133" y2="1000" stroke="#000" stroke-opacity=".05"/>
+<line x1="100" y1="620" x2="0" y2="1000" stroke="#000" stroke-opacity=".05"/>
+<line x1="200" y1="620" x2="133" y2="1000" stroke="#000" stroke-opacity=".05"/>
+<line x1="300" y1="620" x2="267" y2="1000" stroke="#000" stroke-opacity=".05"/>
+<line x1="400" y1="620" x2="400" y2="1000" stroke="#000" stroke-opacity=".05"/>
+<line x1="500" y1="620" x2="533" y2="1000" stroke="#000" stroke-opacity=".05"/>
+<line x1="600" y1="620" x2="667" y2="1000" stroke="#000" stroke-opacity=".05"/>
+<line x1="700" y1="620" x2="800" y2="1000" stroke="#000" stroke-opacity=".05"/>
+<rect x="440" y="140" width="256" height="420" fill="#EEF0EC"/>
+<rect x="566" y="140" width="4" height="420" fill="#C9D0CF" opacity=".8"/>
+<polygon points="440,560 696,560 616,1000 174,1000" fill="url(#l)"/>
+<rect x="0" y="60" width="800" height="3" fill="#fff" opacity=".5"/>
+<rect x="48" y="100" width="352" height="520" fill="#8A6E52"/>
+<rect x="56" y="100" width="16" height="520" fill="#6E5640"/>
+<rect x="88" y="100" width="16" height="520" fill="#6E5640"/>
+<rect x="120" y="100" width="16" height="520" fill="#6E5640"/>
+<rect x="152" y="100" width="16" height="520" fill="#6E5640"/>
+<rect x="184" y="100" width="16" height="520" fill="#6E5640"/>
+<rect x="216" y="100" width="16" height="520" fill="#6E5640"/>
+<rect x="248" y="100" width="16" height="520" fill="#6E5640"/>
+<rect x="280" y="100" width="16" height="520" fill="#6E5640"/>
+<rect x="312" y="100" width="16" height="520" fill="#6E5640"/>
+<rect x="344" y="100" width="16" height="520" fill="#6E5640"/>
+<rect x="376" y="100" width="16" height="520" fill="#6E5640"/>
+<rect x="96" y="460" width="240" height="160" fill="#2B2B2B" opacity=".7"/>
+<circle cx="704" cy="540" r="72" fill="#6F7D5E"/>
+</svg>
